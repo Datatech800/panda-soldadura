@@ -1,0 +1,843 @@
+<!DOCTYPE html><html lang="es" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panda Herrería — Móvil</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#000000',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1A1C1D',
+        'light-on-primary-container': '#E2E2E3',
+        'light-secondary': '#5D5F58',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DFE1D7',
+        'light-on-secondary-container': '#2F312B',
+        'light-tertiary': '#2F3132',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#E2E2E3',
+        'light-on-tertiary-container': '#1A1C1D',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F9FAF0',
+        'light-on-background': '#1A1C16',
+        'light-surface': '#F9FAF0',
+        'light-surface-dim': '#D9DBD1',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F4EA',
+        'light-surface-container': '#EDEFE5',
+        'light-surface-container-high': '#E8E9DF',
+        'light-surface-container-highest': '#E2E3D9',
+        'light-on-surface': '#1A1C16',
+        'light-surface-variant': '#E0E3E5',
+        'light-on-surface-variant': '#444749',
+        'light-outline': '#747779',
+        'light-outline-variant': '#C4C7C9',
+        'light-inverse-surface': '#1A1C1D',
+        'light-inverse-on-surface': '#F0F2E7',
+        'light-inverse-primary': '#C6C6C7',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#FFFFFF',
+        'dark-on-primary': '#1A1C1D',
+        'dark-primary-container': '#2F3132',
+        'dark-on-primary-container': '#E2E2E3',
+        'dark-secondary': '#C6C7BE',
+        'dark-on-secondary': '#2F312B',
+        'dark-secondary-container': '#454840',
+        'dark-on-secondary-container': '#E2E3D9',
+        'dark-tertiary': '#CEC5C1',
+        'dark-on-tertiary': '#342F2D',
+        'dark-tertiary-container': '#161210',
+        'dark-on-tertiary-container': '#EAE0DD',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#12140F',
+        'dark-on-background': '#E2E3D9',
+        'dark-surface': '#12140F',
+        'dark-surface-dim': '#12140F',
+        'dark-surface-bright': '#373A33',
+        'dark-surface-container-lowest': '#0C0F0A',
+        'dark-surface-container-low': '#1A1C16',
+        'dark-surface-container': '#1E201A',
+        'dark-surface-container-high': '#282B24',
+        'dark-surface-container-highest': '#33362F',
+        'dark-on-surface': '#E2E3D9',
+        'dark-surface-variant': '#444749',
+        'dark-on-surface-variant': '#C4C7C9',
+        'dark-outline': '#8E9193',
+        'dark-outline-variant': '#444749',
+        'dark-inverse-surface': '#E2E3D9',
+        'dark-inverse-on-surface': '#2F312B',
+        'dark-inverse-primary': '#5D5E60',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Bebas Neue"', 'sans-serif'],
+        'headline': ['"Bebas Neue"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['44px', { lineHeight: '50px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '500' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '300ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Saira:wght@500;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] {
+      display: none !important;
+    }
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+      will-change: opacity, transform;
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .hero-title {
+      letter-spacing: 0.02em;
+      text-shadow: 0 2px 18px rgba(0,0,0,0.35);
+    }
+
+    /* Hero carousel slide animation */
+    .hero-slide {
+      opacity: 0;
+      transform: scale(1.03);
+      transition: opacity 700ms ease, transform 900ms ease;
+      pointer-events: none;
+    }
+    .hero-slide.is-active {
+      opacity: 1;
+      transform: scale(1);
+      pointer-events: auto;
+    }
+
+    /* Mobile nav animation */
+    #mobile-nav {
+      overflow: hidden;
+      max-height: 0;
+      opacity: 0;
+      transform: translateY(-8px);
+      transition: max-height 280ms ease, opacity 220ms ease, transform 220ms ease, padding 220ms ease;
+      padding-top: 0;
+      padding-bottom: 0;
+    }
+    #mobile-nav.is-open {
+      max-height: 260px;
+      opacity: 1;
+      transform: translateY(0);
+      padding-top: 4px;
+      padding-bottom: 16px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal,
+      .hero-slide,
+      #mobile-nav {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+      #mobile-nav { max-height: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Mobile Sticky Header -->
+    <header class="sticky top-0 z-40 bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="px-gutter-md md:px-8 lg:px-16 py-3 flex items-center justify-between gap-gutter-md max-w-7xl mx-auto w-full">
+        <a href="#inicio" class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded">
+          <svg width="32" height="32" viewBox="0 0 36 36" fill="none" aria-hidden="true" class="shrink-0">
+            <rect width="36" height="36" rx="8" fill="#000000"></rect>
+            <circle cx="11" cy="11" r="4" fill="#FFFFFF"></circle>
+            <circle cx="25" cy="11" r="4" fill="#FFFFFF"></circle>
+            <circle cx="18" cy="20" r="9.5" fill="#FFFFFF"></circle>
+            <ellipse cx="14.2" cy="18.5" rx="2.5" ry="3.1" transform="rotate(-14 14.2 18.5)" fill="#000000"></ellipse>
+            <ellipse cx="21.8" cy="18.5" rx="2.5" ry="3.1" transform="rotate(14 21.8 18.5)" fill="#000000"></ellipse>
+            <circle cx="14.5" cy="18.2" r="0.85" fill="#FFFFFF"></circle>
+            <circle cx="21.5" cy="18.2" r="0.85" fill="#FFFFFF"></circle>
+            <ellipse cx="18" cy="22.4" rx="1.7" ry="1.1" fill="#000000"></ellipse>
+          </svg>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-light-on-surface leading-tight" data-design-text-token="title-md">Panda Herrería</span>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant leading-none" data-design-text-token="mono-sm">Mar del Plata</span>
+          </div>
+        </a>
+
+        <div class="flex items-center gap-gutter-sm">
+          <a href="#contacto" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center px-3 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-md whitespace-nowrap transition-colors duration-state-change hover:bg-light-primary-container">
+            <span data-design-text-token="label-md">Presupuesto</span>
+          </a>
+          <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Abrir menú" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="inline-flex items-center justify-center w-10 h-10 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Expandable Mobile Nav -->
+      <nav id="mobile-nav" aria-label="Navegación móvil" class="px-gutter-md border-t border-light-outline-variant bg-light-surface-container-low flex flex-col gap-gutter-sm" aria-hidden="true">
+        <a href="#servicios" class="py-2 font-label text-label-lg text-light-on-surface border-b border-light-outline-variant/50" data-design-text-token="label-lg">Nuestros servicios</a>
+        <a href="#trabajos" class="py-2 font-label text-label-lg text-light-on-surface border-b border-light-outline-variant/50" data-design-text-token="label-lg">Nuestros trabajos</a>
+        <a href="#contacto" class="py-2 font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Contacto y mapa</a>
+      </nav>
+    </header>
+
+    <main id="inicio" class="flex-1 flex flex-col">
+      <!-- 1. Hero Section + Welding Carousel -->
+      <section class="reveal bg-light-surface-container-low border-b border-light-outline-variant">
+        <!-- COMPONENT: carousel-default -->
+        <div id="hero-carousel" aria-label="Galería de soldadura en taller" aria-roledescription="carousel" data-component-id="carousel-default" data-component-type="carousel" data-component-variant="default" class="relative w-full overflow-hidden bg-light-primary-container text-light-on-primary">
+          <div aria-live="polite" class="relative w-full min-h-[72svh] md:min-h-[78svh] lg:min-h-[86svh]">
+            <!-- Slide 1 -->
+            <div data-carousel-slide role="group" aria-roledescription="slide" aria-label="1 de 3" class="hero-slide absolute inset-0 is-active">
+              <img src="Gemini_Generated_Image(1).jpeg" alt="Técnico soldador trabajando sobre estructura de acero con proceso MIG/MAG" class="w-full h-full object-cover">
+              <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/35 to-black/20"></div>
+            </div>
+
+            <!-- Slide 2 -->
+            <div data-carousel-slide role="group" aria-roledescription="slide" aria-label="2 de 3" class="hero-slide absolute inset-0" aria-hidden="true">
+              <img src="Gemini_Generated_Image(2).jpeg" alt="Primer plano lateral de torcha de soldadura uniendo perfiles" class="w-full h-full object-cover">
+              <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/35 to-black/20"></div>
+            </div>
+
+            <!-- Slide 3 -->
+            <div data-carousel-slide role="group" aria-roledescription="slide" aria-label="3 de 3" class="hero-slide absolute inset-0" aria-hidden="true">
+              <img src="Gemini_Generated_Image(3).jpeg" alt="Vista superior de técnico soldando bastidor de portón metálico" class="w-full h-full object-cover">
+              <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/35 to-black/20"></div>
+            </div>
+
+            <!-- Overlay content -->
+            <div class="absolute inset-0 z-10 flex items-end">
+              <div class="w-full px-gutter-md md:px-8 lg:px-16 pb-16 md:pb-20 lg:pb-24 pt-24">
+                <div class="max-w-7xl mx-auto w-full">
+                  <div class="max-w-4xl flex flex-col gap-4 md:gap-5">
+                    <div class="inline-flex items-center gap-gutter-sm self-start px-3 py-1 rounded-full bg-black/35 border border-white/25 backdrop-blur-sm">
+                      <span class="material-symbols-outlined text-body-md text-white" aria-hidden="true">precision_manufacturing</span>
+                      <span class="font-mono text-mono-sm text-white/90" data-design-text-token="mono-sm">MIG/MAG · TIG · CNC</span>
+                    </div>
+
+                    <p class="font-mono text-mono-sm md:text-sm text-white/80 uppercase tracking-[0.18em]" data-design-text-token="mono-sm">Soldadura profesional en Mar del Plata</p>
+
+                    <h1 class="hero-title font-headline text-5xl sm:text-6xl md:text-7xl lg:text-8xl leading-[0.9] text-white uppercase text-balance">
+                      Herrería estructural
+                      <span class="block text-white/75">y diseño en acero a medida</span>
+                    </h1>
+
+                    <p class="font-body text-body-md md:text-lg text-white/85 max-w-2xl text-pretty" data-design-text-token="body-md">
+                      Fabricación técnica en hierro y acero inoxidable. Uniones certificadas, corte preciso y terminación anticorrosiva para obras en Mar del Plata.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row gap-gutter-sm pt-2 max-w-xl">
+                      <a href="#contacto" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-xs px-5 py-3 rounded bg-white text-black font-label text-label-lg transition-colors duration-state-change hover:bg-white/90">
+                        <span data-design-text-token="label-lg">Cotizar proyecto</span>
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                      </a>
+                      <a href="#trabajos" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center px-5 py-3 rounded border border-white/50 bg-black/20 text-white font-label text-label-lg backdrop-blur-sm transition-colors duration-state-change hover:bg-black/35">
+                        <span data-design-text-token="label-lg">Ver trabajos</span>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Controls -->
+          <button id="carousel-prev" type="button" aria-label="Foto anterior" class="absolute left-3 md:left-6 top-1/2 -translate-y-1/2 z-20 text-white/90 hover:text-white transition text-5xl md:text-6xl leading-none font-light select-none px-2 py-1">
+            <span aria-hidden="true">&lt;</span>
+          </button>
+          <button id="carousel-next" type="button" aria-label="Siguiente foto" class="absolute right-3 md:right-6 top-1/2 -translate-y-1/2 z-20 text-white/90 hover:text-white transition text-5xl md:text-6xl leading-none font-light select-none px-2 py-1">
+            <span aria-hidden="true">&gt;</span>
+          </button>
+
+          <!-- Indicator -->
+          <div role="group" aria-label="Indicador de fotos" class="absolute bottom-4 md:bottom-6 left-1/2 -translate-x-1/2 z-20 flex items-center gap-3 px-4 py-2 rounded-full bg-black/35 border border-white/20 backdrop-blur-sm">
+            <span id="carousel-counter" class="font-mono text-mono-sm text-white tabular-nums" data-design-text-token="mono-sm">01 / 03</span>
+            <div class="flex items-center gap-1.5">
+              <button type="button" data-carousel-dot="0" aria-label="Foto 1" aria-current="true" class="w-7 h-1.5 rounded-full bg-white"></button>
+              <button type="button" data-carousel-dot="1" aria-label="Foto 2" aria-current="false" class="w-2 h-1.5 rounded-full bg-white/40"></button>
+              <button type="button" data-carousel-dot="2" aria-label="Foto 3" aria-current="false" class="w-2 h-1.5 rounded-full bg-white/40"></button>
+            </div>
+          </div>
+        </div>
+      </section>
+<!-- 2. Nuestros Servicios (5 servicios) -->
+      <section id="servicios" class="reveal px-gutter-md py-gutter-xl md:px-8 lg:px-16 bg-light-surface border-b border-light-outline-variant flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs max-w-7xl mx-auto w-full">
+          <span class="font-mono text-mono-sm text-light-on-surface-variant uppercase tracking-wider" data-design-text-token="mono-sm">Capacidades técnicas</span>
+          <h2 class="font-headline text-headline-lg-mobile text-light-on-surface" data-design-text-token="headline-lg-mobile">
+            Nuestros servicios
+          </h2>
+          <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+            Ejecución integral desde el relevamiento en obra hasta la instalación final con protección anticorrosiva.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-gutter-md max-w-7xl mx-auto w-full">
+          <!-- Servicio 1 -->
+          <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+            <header class="flex items-center gap-gutter-md">
+              <div class="w-10 h-10 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">architecture</span>
+              </div>
+              <div>
+                <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Estructuras metálicas</h3>
+                <p class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">Perfilería IPN / UPN</p>
+              </div>
+            </header>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+              Cálculo, fabricación y montaje de entrepisos, cabriadas, pérgolas y refuerzos estructurales en acero laminado.
+            </p>
+          </article>
+
+          <!-- Servicio 2 -->
+          <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+            <header class="flex items-center gap-gutter-md">
+              <div class="w-10 h-10 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">garage_door</span>
+              </div>
+              <div>
+                <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Portones</h3>
+                <p class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">Corredizos y levadizos</p>
+              </div>
+            </header>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+              Portones vehiculares y peatonales en chapa plegada calibre 16/18, bastidor reforzado y motorización silenciosa.
+            </p>
+          </article>
+
+          <!-- Servicio 3 -->
+          <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+            <header class="flex items-center gap-gutter-md">
+              <div class="w-10 h-10 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">grid_on</span>
+              </div>
+              <div>
+                <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Rejas y cerramientos</h3>
+                <p class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">Hierro macizo y tubular</p>
+              </div>
+            </header>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+              Rejas de frente, protecciones para aberturas y barandas de seguridad con tratamiento fosfatizante y pintura poliuretánica.
+            </p>
+          </article>
+
+          <!-- Servicio 4 -->
+          <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+            <header class="flex items-center gap-gutter-md">
+              <div class="w-10 h-10 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">table_restaurant</span>
+              </div>
+              <div>
+                <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Mobiliario industrial a medida</h3>
+                <p class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">Mesas, comedores y equipamiento</p>
+              </div>
+            </header>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+              Mesas de comedor, juegos de jardín, escritorios y estanterías en caño estructural con tapas de madera maciza o piedra.
+            </p>
+          </article>
+
+          <!-- Servicio 5 -->
+          <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+            <header class="flex items-center gap-gutter-md">
+              <div class="w-10 h-10 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">build</span>
+              </div>
+              <div>
+                <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Soldadura MIG/MAG, TIG y mantenimiento</h3>
+                <p class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">Acero al carbono e inox</p>
+              </div>
+            </header>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+              Servicio técnico en taller y en obra para reparaciones estructurales, piezas especiales y soldadura en acero inoxidable.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- 3. Nuestros Trabajos (8 trabajos) -->
+      <section id="trabajos" class="reveal px-gutter-md py-gutter-xl md:px-8 lg:px-16 bg-light-surface-container-low border-b border-light-outline-variant flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs max-w-7xl mx-auto w-full">
+          <span class="font-mono text-mono-sm text-light-on-surface-variant uppercase tracking-wider" data-design-text-token="mono-sm">Portfolio de obra</span>
+          <h2 class="font-headline text-headline-lg-mobile text-light-on-surface" data-design-text-token="headline-lg-mobile">
+            Nuestros trabajos
+          </h2>
+        </div>
+
+        <div role="group" aria-label="Filtrar trabajos por categoría" class="flex flex-wrap items-center gap-gutter-xs max-w-7xl mx-auto w-full">
+          <button type="button" data-work-filter="todos" aria-pressed="true" class="px-3 py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-md">Todos (8)</button>
+          <button type="button" data-work-filter="rejas" aria-pressed="false" class="px-3 py-1.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md">Rejas</button>
+          <button type="button" data-work-filter="portones" aria-pressed="false" class="px-3 py-1.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md">Portones</button>
+          <button type="button" data-work-filter="mesas" aria-pressed="false" class="px-3 py-1.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md">Mesas</button>
+          <button type="button" data-work-filter="comedores" aria-pressed="false" class="px-3 py-1.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md">Comedores</button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-gutter-md max-w-7xl mx-auto w-full">
+          <!-- Trabajo 1 -->
+          <article data-work-card data-category="rejas" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col">
+            <div class="aspect-[4/3] w-full overflow-hidden bg-light-surface-container">
+              <img src="Gemini_Generated_Image(4).jpeg" alt="Reja de frente vertical en caño cuadrado negro mate" class="w-full h-full object-cover">
+            </div>
+            <div class="p-gutter-md flex flex-col gap-1">
+              <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">Rejas</span>
+              <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Reja de frente lineal</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Barrotes verticales 20x20mm esp. 1.6mm con planchuela superior de anclaje químico.</p>
+            </div>
+          </article>
+
+          <!-- Trabajo 2 -->
+          <article data-work-card data-category="rejas" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col">
+            <div class="aspect-[4/3] w-full overflow-hidden bg-light-surface-container">
+              <img src="Gemini_Generated_Image(5).jpeg" alt="Reja perimetral horizontal en acero negro sobre muro blanco" class="w-full h-full object-cover">
+            </div>
+            <div class="p-gutter-md flex flex-col gap-1">
+              <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">Rejas</span>
+              <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Reja perimetral modular</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Lamas horizontales 40x10mm con fondo epoxi marino apto zona costera.</p>
+            </div>
+          </article>
+
+          <!-- Trabajo 3 -->
+          <article data-work-card data-category="portones" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col">
+            <div class="aspect-[4/3] w-full overflow-hidden bg-light-surface-container">
+              <img src="corredizo.jpeg" alt="Portón corredizo automatizado de chapa plegada negra" class="w-full h-full object-cover">
+            </div>
+            <div class="p-gutter-md flex flex-col gap-1">
+              <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">Portones</span>
+              <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Portón corredizo ciego</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Chapa plegada cal. 16 sobre bastidor 60x40 con cremallera de acero y motor 600kg.</p>
+            </div>
+          </article>
+
+          <!-- Trabajo 4 -->
+          <article data-work-card data-category="portones" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col">
+            <div class="aspect-[4/3] w-full overflow-hidden bg-light-surface-container">
+              <img src="Gemini_Generated_Image(7).jpeg" alt="Portón doble hoja con celosías verticales en hierro negro" class="w-full h-full object-cover">
+            </div>
+            <div class="p-gutter-md flex flex-col gap-1">
+              <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">Portones</span>
+              <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Portón doble hoja celosía</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Dos hojas batientes con bisagras munición de alta carga y cerradura multipunto.</p>
+            </div>
+          </article>
+
+          <!-- Trabajo 5 -->
+          <article data-work-card data-category="mesas" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col">
+            <div class="aspect-[4/3] w-full overflow-hidden bg-light-surface-container">
+              <img src="Gemini_Generated_Image(8).jpeg" alt="Mesa industrial con patas metálicas negras y tapa de madera" class="w-full h-full object-cover">
+            </div>
+            <div class="p-gutter-md flex flex-col gap-1">
+              <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">Mesas</span>
+              <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Mesa industrial 2.20m</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Estructura en caño 80x40x2mm soldada con TIG y tapa en eucalipto alistonado.</p>
+            </div>
+          </article>
+
+          <!-- Trabajo 6 -->
+          <article data-work-card data-category="mesas" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col">
+            <div class="aspect-[4/3] w-full overflow-hidden bg-light-surface-container">
+              <img src="Gemini_Generated_Image(9).jpeg" alt="Mesa ratona geométrica en hierro negro y piedra clara" class="w-full h-full object-cover">
+            </div>
+            <div class="p-gutter-md flex flex-col gap-1">
+              <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">Mesas</span>
+              <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Escalera interna</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Escalera interna en hierro galvanizado con pasos en madera de pino.</p>
+            </div>
+          </article>
+
+          <!-- Trabajo 7 -->
+          <article data-work-card data-category="comedores" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col">
+            <div class="aspect-[4/3] w-full overflow-hidden bg-light-surface-container">
+              <img src="Gemini_Generated_Image.jpeg" alt="Juego de comedor completo en hierro negro y madera" class="w-full h-full object-cover">
+            </div>
+            <div class="p-gutter-md flex flex-col gap-1">
+              <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">Comedores</span>
+              <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Parrilla</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Parrilla en acero inoxidable con acabado mate y estructura resistente a la intemperie.</p>
+            </div>
+          </article>
+
+          <!-- Trabajo 8 -->
+          <article data-work-card data-category="comedores" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col">
+            <div class="aspect-[4/3] w-full overflow-hidden bg-light-surface-container">
+              <img src="Gemini_Generated_Image(5).jpeg" alt="Juego de comedor exterior con banco metálico en terraza" class="w-full h-full object-cover">
+            </div>
+            <div class="p-gutter-md flex flex-col gap-1">
+              <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">Comedores</span>
+              <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Comedor galería y banco</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Conjunto exterior galvanizado en frío con laca poliuretánica resistente a la intemperie.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+      <!-- 4. Contacto, WhatsApp, Instagram y Mapa -->
+      <section id="contacto" class="reveal px-gutter-md py-gutter-xl md:px-8 lg:px-16 bg-light-surface">
+        <div class="max-w-7xl mx-auto w-full flex flex-col gap-gutter-lg">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg lg:gap-12 items-start">
+            <div class="flex flex-col gap-gutter-md">
+              <span class="font-mono text-mono-sm text-light-on-surface-variant uppercase tracking-wider" data-design-text-token="mono-sm">Presupuestos sin cargo</span>
+              <h2 class="font-headline text-headline-lg-mobile lg:text-5xl text-light-on-surface" data-design-text-token="headline-lg-mobile">
+                Contacto técnico
+              </h2>
+              <p class="font-body text-body-md text-light-on-surface-variant max-w-[52ch]" data-design-text-token="body-md">
+                Enviános las medidas aproximadas o el tipo de trabajo que necesitás y coordinamos una visita en Mar del Plata y zona.
+              </p>
+
+              <div class="flex flex-col gap-gutter-sm pt-gutter-sm">
+                <div class="flex items-start gap-gutter-sm">
+                  <span class="material-symbols-outlined text-light-on-surface mt-0.5" aria-hidden="true">location_on</span>
+                  <div>
+                    <p class="font-label text-label-lg text-light-on-surface">Taller Panda Herrería</p>
+                    <p class="font-body text-body-sm text-light-on-surface-variant">Av. Juan B. Justo 3420, B7600 Mar del Plata</p>
+                  </div>
+                </div>
+                <div class="flex items-start gap-gutter-sm">
+                  <span class="material-symbols-outlined text-light-on-surface mt-0.5" aria-hidden="true">schedule</span>
+                  <div>
+                    <p class="font-label text-label-lg text-light-on-surface">Horario de atención</p>
+                    <p class="font-body text-body-sm text-light-on-surface-variant">Lunes a Viernes, 08:00 – 17:30</p>
+                  </div>
+                </div>
+                <div class="flex items-start gap-gutter-sm">
+                  <span class="material-symbols-outlined text-light-on-surface mt-0.5" aria-hidden="true">call</span>
+                  <div>
+                    <p class="font-label text-label-lg text-light-on-surface">Teléfono / WhatsApp</p>
+                    <p class="font-body text-body-sm text-light-on-surface-variant">+54 9 223 555-0148</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Formulario -->
+            <form id="contact-form" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md md:p-gutter-lg flex flex-col gap-gutter-md w-full">
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Nombre y apellido</span>
+                <input type="text" required placeholder="Ej. Martín Echeverría" class="w-full px-gutter-md py-2.5 rounded border border-light-outline bg-light-surface-container-lowest text-light-on-surface font-body text-body-md placeholder:text-light-on-surface-variant/70 focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+              </label>
+
+              <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Teléfono / WhatsApp</span>
+                <div class="relative flex items-center">
+                  <span class="material-symbols-outlined absolute left-3.5 text-light-on-surface-variant text-title-lg pointer-events-none" aria-hidden="true">call</span>
+                  <input type="tel" inputmode="tel" required placeholder="+54 223 555-0148" class="w-full pl-11 pr-gutter-md py-2.5 rounded border border-light-outline bg-light-surface-container-lowest text-light-on-surface font-body text-body-md placeholder:text-light-on-surface-variant/70 focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+                </div>
+              </label>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Tipo de trabajo</span>
+                <select class="w-full px-gutter-md py-2.5 rounded border border-light-outline bg-light-surface-container-lowest text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+                  <option value="portones">Portones automáticos / cerramientos</option>
+                  <option value="rejas">Rejas de seguridad / barandas</option>
+                  <option value="estructuras">Estructuras metálicas / techos</option>
+                  <option value="mobiliario">Mesas y comedores industriales</option>
+                  <option value="soldadura">Soldadura MIG/MAG, TIG o reparación</option>
+                </select>
+              </label>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Detalle técnico o medidas</span>
+                <textarea rows="4" required placeholder="Ej. Portón corredizo de 3.80m x 2.10m, zona Constitución." class="w-full px-gutter-md py-2.5 rounded border border-light-outline bg-light-surface-container-lowest text-light-on-surface font-body text-body-md placeholder:text-light-on-surface-variant/70 focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none"></textarea>
+              </label>
+
+              <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change hover:bg-light-primary-container">
+                <span data-design-text-token="label-lg">Enviar consulta técnica</span>
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">send</span>
+              </button>
+
+              <p id="form-feedback" hidden role="status" class="font-body text-body-sm text-light-on-surface bg-light-surface-container-low border border-light-outline-variant rounded px-gutter-md py-2.5">
+                Consulta recibida. Un técnico de Panda Herrería se comunicará dentro de las próximas 24 horas hábiles.
+              </p>
+            </form>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg items-stretch">
+            <!-- Mapa Mar del Plata -->
+            <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col min-h-[320px]">
+              <div class="p-gutter-md border-b border-light-outline-variant flex flex-col gap-1">
+                <div class="flex items-center gap-gutter-xs">
+                  <span class="material-symbols-outlined text-title-lg text-light-on-surface" aria-hidden="true">location_on</span>
+                  <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Ubicación en Mar del Plata</h3>
+                </div>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Av. Juan B. Justo 3420, B7600 Mar del Plata</p>
+              </div>
+              <div class="w-full flex-1 min-h-[260px] bg-light-surface-container">
+                <iframe title="Mapa de ubicación de Panda Herrería en Mar del Plata" src="https://maps.google.com/maps?q=Mar+del+Plata,Buenos+Aires,Argentina&amp;t=&amp;z=13&amp;ie=UTF8&amp;iwloc=&amp;output=embed" class="w-full h-full min-h-[260px] border-0" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+              </div>
+            </div>
+
+            <!-- Datos de contacto / Redes -->
+            <div class="flex flex-col gap-gutter-md">
+              <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md md:p-gutter-lg flex flex-col gap-gutter-md h-full">
+                <div>
+                  <p class="font-mono text-mono-sm text-light-on-surface-variant uppercase tracking-wider">Canales directos</p>
+                  <h3 class="font-title text-title-lg text-light-on-surface mt-1">Hablemos de tu proyecto</h3>
+                  <p class="font-body text-body-sm text-light-on-surface-variant mt-2">Respondemos consultas técnicas, presupuestos y coordinación de visitas en Mar del Plata y zona.</p>
+                </div>
+
+                <a href="https://wa.me/5492235550148?text=Hola%20Panda%20Herrer%C3%ADa%2C%20quisiera%20pedir%20un%20presupuesto." target="_blank" rel="noopener noreferrer" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="flex items-center justify-between gap-gutter-md px-gutter-md py-3.5 rounded-md bg-[#25D366] text-[#0B2E16] hover:brightness-95 transition">
+                  <div class="flex items-center gap-gutter-md">
+                    <span class="material-symbols-outlined text-headline-md" aria-hidden="true">chat</span>
+                    <div class="flex flex-col">
+                      <span class="font-label text-label-lg" data-design-text-token="label-lg">WhatsApp directo</span>
+                      <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">+54 9 223 555-0148</span>
+                    </div>
+                  </div>
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">open_in_new</span>
+                </a>
+
+                <a href="https://instagram.com/pandaherreria.mdp" target="_blank" rel="noopener noreferrer" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="flex items-center justify-between gap-gutter-md px-gutter-md py-3.5 rounded-md bg-light-surface-container-lowest border border-light-outline text-light-on-surface hover:bg-light-surface-container transition">
+                  <div class="flex items-center gap-gutter-md">
+                    <span class="material-symbols-outlined text-headline-md" aria-hidden="true">photo_camera</span>
+                    <div class="flex flex-col">
+                      <span class="font-label text-label-lg" data-design-text-token="label-lg">Instagram</span>
+                      <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">@pandaherreria.mdp</span>
+                    </div>
+                  </div>
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">open_in_new</span>
+                </a>
+
+                <div class="mt-auto pt-gutter-sm border-t border-light-outline-variant flex flex-col gap-2">
+                  <p class="font-body text-body-sm text-light-on-surface-variant"><span class="font-label text-light-on-surface">Zona:</span> Mar del Plata y alrededores</p>
+                  <p class="font-body text-body-sm text-light-on-surface-variant"><span class="font-label text-light-on-surface">Respuesta:</span> dentro de 24 h hábiles</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="reveal bg-light-primary-container text-light-on-primary-container border-t border-light-outline-variant/20 px-gutter-md py-gutter-lg md:px-8 lg:px-16">
+      <div class="max-w-7xl mx-auto w-full flex flex-col gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <svg width="24" height="24" viewBox="0 0 36 36" fill="none" aria-hidden="true" class="shrink-0">
+            <rect width="36" height="36" rx="8" fill="#FFFFFF"></rect>
+            <circle cx="11" cy="11" r="4" fill="#000000"></circle>
+            <circle cx="25" cy="11" r="4" fill="#000000"></circle>
+            <circle cx="18" cy="20" r="9.5" fill="#000000"></circle>
+            <ellipse cx="14.2" cy="18.5" rx="2.5" ry="3.1" transform="rotate(-14 14.2 18.5)" fill="#FFFFFF"></ellipse>
+            <ellipse cx="21.8" cy="18.5" rx="2.5" ry="3.1" transform="rotate(14 21.8 18.5)" fill="#FFFFFF"></ellipse>
+            <circle cx="14.5" cy="18.2" r="0.85" fill="#000000"></circle>
+            <circle cx="21.5" cy="18.2" r="0.85" fill="#000000"></circle>
+            <ellipse cx="18" cy="22.4" rx="1.7" ry="1.1" fill="#FFFFFF"></ellipse>
+          </svg>
+          <span class="font-headline text-title-md text-light-on-primary" data-design-text-token="title-md">Panda Herrería</span>
+          <span class="font-mono text-mono-sm text-light-on-primary-container" data-design-text-token="mono-sm">· Mar del Plata</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-gutter-md">
+          <a href="#servicios" class="font-body text-body-sm text-light-on-primary-container">Servicios</a>
+          <a href="#trabajos" class="font-body text-body-sm text-light-on-primary-container">Trabajos</a>
+          <a href="https://wa.me/5492235550182" target="_blank" rel="noopener noreferrer" class="font-body text-body-sm text-light-on-primary-container">WhatsApp</a>
+          <a href="https://instagram.com/pandaherreria.mdp" target="_blank" rel="noopener noreferrer" class="font-body text-body-sm text-light-on-primary-container">Instagram</a>
+        </div>
+        <div class="font-mono text-mono-sm text-light-on-primary/70 pt-gutter-md border-t border-light-on-primary/20">
+          © 2026 Panda Herrería · Mar del Plata, Buenos Aires
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const mobileNav = document.getElementById('mobile-nav');
+      if (menuBtn && mobileNav) {
+        const setMenu = (open) => {
+          mobileNav.classList.toggle('is-open', open);
+          mobileNav.setAttribute('aria-hidden', open ? 'false' : 'true');
+          menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        };
+        menuBtn.addEventListener('click', () => {
+          const isOpen = mobileNav.classList.contains('is-open');
+          setMenu(!isOpen);
+        });
+        mobileNav.querySelectorAll('a').forEach((link) => {
+          link.addEventListener('click', () => setMenu(false));
+        });
+        window.addEventListener('resize', () => {
+          if (window.innerWidth >= 768) setMenu(false);
+        });
+      }
+
+      const slides = Array.from(document.querySelectorAll('[data-carousel-slide]'));
+      const dots = Array.from(document.querySelectorAll('[data-carousel-dot]'));
+      const counter = document.getElementById('carousel-counter');
+      const prevBtn = document.getElementById('carousel-prev');
+      const nextBtn = document.getElementById('carousel-next');
+      let current = 0;
+
+      function updateCarousel(index) {
+        current = (index + slides.length) % slides.length;
+        slides.forEach((slide, i) => {
+          const active = i === current;
+          slide.classList.toggle('is-active', active);
+          slide.setAttribute('aria-hidden', active ? 'false' : 'true');
+        });
+        dots.forEach((dot, i) => {
+          const active = i === current;
+          dot.setAttribute('aria-current', active ? 'true' : 'false');
+          dot.classList.toggle('w-7', active);
+          dot.classList.toggle('w-2', !active);
+          dot.classList.toggle('bg-white', active);
+          dot.classList.toggle('bg-white/40', !active);
+        });
+        if (counter) {
+          const num = String(current + 1).padStart(2, '0');
+          const total = String(slides.length).padStart(2, '0');
+          counter.textContent = num + ' / ' + total;
+        }
+      }
+
+      if (prevBtn) prevBtn.addEventListener('click', () => updateCarousel(current - 1));
+      if (nextBtn) nextBtn.addEventListener('click', () => updateCarousel(current + 1));
+      dots.forEach((dot) => {
+        dot.addEventListener('click', () => {
+          updateCarousel(Number(dot.getAttribute('data-carousel-dot')));
+        });
+      });
+      updateCarousel(0);
+
+      const filterBtns = Array.from(document.querySelectorAll('[data-work-filter]'));
+      const workCards = Array.from(document.querySelectorAll('[data-work-card]'));
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const cat = btn.getAttribute('data-work-filter');
+          filterBtns.forEach((b) => {
+            const active = b === btn;
+            b.setAttribute('aria-pressed', active ? 'true' : 'false');
+            b.classList.toggle('bg-light-primary', active);
+            b.classList.toggle('text-light-on-primary', active);
+            b.classList.toggle('bg-light-surface-container-lowest', !active);
+            b.classList.toggle('text-light-on-surface', !active);
+            b.classList.toggle('border', !active);
+            b.classList.toggle('border-light-outline-variant', !active);
+          });
+          workCards.forEach((card) => {
+            card.hidden = !(cat === 'todos' || card.getAttribute('data-category') === cat);
+          });
+        });
+      });
+
+      const form = document.getElementById('contact-form');
+      const feedback = document.getElementById('form-feedback');
+      if (form && feedback) {
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          feedback.hidden = false;
+          form.reset();
+        });
+      }
+
+      // Scroll reveal for sections
+      const revealTargets = Array.from(document.querySelectorAll('.reveal'));
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (prefersReduced || !('IntersectionObserver' in window)) {
+        revealTargets.forEach((el) => el.classList.add('is-visible'));
+      } else {
+        const revealObserver = new IntersectionObserver((entries, obs) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+        revealTargets.forEach((el) => revealObserver.observe(el));
+      }
+    })();
+  </script>
+
+
+
+  <!-- WhatsApp flotante -->
+  <a href="https://wa.me/5492235550148?text=Hola%20Panda%20Herrer%C3%ADa%2C%20quisiera%20pedir%20un%20presupuesto." target="_blank" rel="noopener noreferrer" aria-label="Chatear por WhatsApp" class="whatsapp-float fixed bottom-5 right-5 z-50 w-14 h-14 rounded-full bg-[#25D366] text-white shadow-lg flex items-center justify-center hover:brightness-95 active:scale-95 transition" >
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-7 h-7" aria-hidden="true">
+      <path d="M20.52 3.48A11.94 11.94 0 0 0 12.02 0C5.4 0 .02 5.38.02 12c0 2.12.55 4.19 1.6 6.02L0 24l6.15-1.6A11.95 11.95 0 0 0 12.01 24h.01c6.62 0 12-5.38 12-12 0-3.2-1.25-6.21-3.5-8.52ZM12.02 21.82h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.65.95.97-3.56-.24-.37a9.86 9.86 0 0 1-1.52-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.98 2.9a9.82 9.82 0 0 1 2.9 6.99c0 5.45-4.44 9.82-9.93 9.82Zm5.43-7.4c-.3-.15-1.77-.87-2.05-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.49 0 1.47 1.07 2.89 1.22 3.09.15.2 2.1 3.2 5.08 4.49.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.08 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z"/>
+    </svg>
+  </a>
+</body></html>
